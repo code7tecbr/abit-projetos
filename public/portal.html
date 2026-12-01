@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C0C0B">
+<meta name="robots" content="noindex">
+<title>Portal do Cliente | ABIT Projetos &amp; Engenharia</title>
+<link rel="icon" href="/favicon.ico">
+<!--
+  abitprojetos.com.br/portal
+  Abre o Portal do Cliente e o Sistema ABIT em tela cheia, no endereço da ABIT e sem o aviso do Google.
+  O sistema continua no Google (Apps Script); esta página só o mostra aqui dentro.
+  Os parâmetros dos links (cliente, portal, projeto, obra, previa) passam adiante.
+-->
+<style>
+html,body{margin:0;height:100%;background:#0C0C0B;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#0C0C0B}
+noscript a{display:block;margin:40vh auto 0;width:max-content;color:#F7E06A;font:16px sans-serif}
+</style>
+</head>
+<body>
+<iframe id="sistema" title="Portal do Cliente e Sistema ABIT" allow="clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
+<noscript><a href="https://script.google.com/macros/s/AKfycbxnOS5uO4HLrttpcpoN8IHfdCInz65HAYuLsQk8lT6v_VULCSOGJrSyWsSR7cGI0BNF/exec">Abrir o Portal do Cliente</a></noscript>
+<script>
+(function () {
+  var SISTEMA = 'https://script.google.com/macros/s/AKfycbxnOS5uO4HLrttpcpoN8IHfdCInz65HAYuLsQk8lT6v_VULCSOGJrSyWsSR7cGI0BNF/exec';
+  var PARAMETROS = ['cliente', 'portal', 'projeto', 'obra', 'previa'];
+  var p = new URLSearchParams(location.search), q = [];
+  PARAMETROS.forEach(function (k) {
+    if (p.has(k)) { var v = p.get(k); q.push(v ? k + '=' + encodeURIComponent(v) : k); }
+  });
+  q.push('site=1');
+  document.getElementById('sistema').src = SISTEMA + '?' + q.join('&');
+})();
+</script>
+</body>
+</html>
