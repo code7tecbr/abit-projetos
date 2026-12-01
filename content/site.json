@@ -32,8 +32,9 @@
       { "label": "Sobre", "href": "#sobre" },
       { "label": "Clientes", "href": "#clientes" },
       { "label": "Instagram", "href": "#instagram" },
-      { "label": "Contato", "href": "#contato" }
+      { "label": "Contato", "href": "#contato" },
+      { "label": "Portal do Cliente", "href": "/portal" }
     ],
-    "ctaLabel": "Solicitar Orçamento"
+    "ctaLabel": "Orçamento"
   }
 }
