@@ -652,7 +652,7 @@ function _expandFromEnv(value) {
 const _inlineRuntimeConfig = {
   "app": {
     "baseURL": "/",
-    "buildId": "e7e22bd9-fe0b-4f05-9775-6689df8e4d46",
+    "buildId": "c644bc82-b6e8-4591-ac2d-23057dfa45e9",
     "buildAssetsDir": "/_nuxt/",
     "cdnURL": ""
   },
@@ -1411,8 +1411,46 @@ const _qH1HzvVjui_2BV6ApDfvvyD8ITMAInZjE4u5Ow4MSgg = defineNitroPlugin(async (ni
   });
 });
 
+function defineNitroPlugin(def) {
+  return def;
+}
+
+const PORTAL = "/portal";
+const ZAP_PADRAO = "https://api.whatsapp.com/send?phone=5531992000397";
+const CSS = [
+  // texto em cima do WhatsApp, no estilo do aviso do próprio site (fundo escuro, borda dourada)
+  ".abit-orcamento{position:fixed;right:22px;bottom:108px;z-index:2000;display:block;padding:8px 14px;background:#0d0d0c;border:1px solid rgba(212,160,23,.5);border-radius:2px;color:#fff;font:500 14px/1.25 Barlow,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.4);transition:border-color .2s,color .2s}",
+  '.abit-orcamento::after{content:"";position:absolute;right:34px;bottom:-6px;width:10px;height:10px;background:#0d0d0c;border-right:1px solid rgba(212,160,23,.5);border-bottom:1px solid rgba(212,160,23,.5);transform:rotate(45deg)}',
+  ".abit-orcamento:hover{border-color:#D4A017;color:#F7E06A}",
+  ".abit-orcamento:focus-visible{outline:2px solid #F7E06A;outline-offset:3px}",
+  // o botão de voltar ao topo sobe um pouco para dar lugar ao texto
+  ".scroll-top{bottom:158px!important}",
+  // no celular o modelo esconde o botão dourado; aqui ele aparece ao lado do menu
+  "@media (max-width:768px){nav .nav-cta{display:inline-block!important;margin-left:auto;margin-right:16px;padding:8px 12px;font-size:11px;letter-spacing:1.5px}}",
+  "@media (max-width:360px){nav .nav-cta{margin-right:12px;padding:7px 9px;font-size:10px;letter-spacing:1px}}",
+  "@media print{.abit-orcamento{display:none}}"
+].join("\n");
+function ajustarHtml(corpo) {
+  const botao = corpo.replace(/<a\s([^>]*?)\bclass="nav-cta"([^>]*)>/g, (_m, antes, depois) => {
+    const resto = (antes + " " + depois).replace(/\s*\b(href|target|rel)="[^"]*"/g, "").trim();
+    return '<a href="' + PORTAL + '" class="nav-cta"' + (resto ? " " + resto : "") + ">";
+  });
+  const zap = (corpo.match(/<a href="([^"]+)" class="whatsapp-float"/) || [])[1] || ZAP_PADRAO;
+  return { corpo: botao, zap, achouBotao: botao !== corpo, achouZap: corpo.includes("whatsapp-float") };
+}
+const _x4UND1BnLwg0rPdveoqvikbmYSF5APIlfVFh5O1wLU = defineNitroPlugin((nitroApp) => {
+  nitroApp.hooks.hook("render:html", (html) => {
+    const r = ajustarHtml(html.body.join(""));
+    if (!r.achouBotao && !r.achouZap) return;
+    html.body = [r.corpo];
+    html.head.push('<style id="abit-ajustes">' + CSS + "</style>");
+    if (r.achouZap) html.bodyAppend.push('<a class="abit-orcamento" href="' + r.zap + '" target="_blank" rel="noopener">Solicite um or\xE7amento</a>');
+  });
+});
+
 const plugins = [
-  _qH1HzvVjui_2BV6ApDfvvyD8ITMAInZjE4u5Ow4MSgg
+  _qH1HzvVjui_2BV6ApDfvvyD8ITMAInZjE4u5Ow4MSgg,
+_x4UND1BnLwg0rPdveoqvikbmYSF5APIlfVFh5O1wLU
 ];
 
 const assets = {};
@@ -3749,10 +3787,6 @@ function useNitroApp() {
   return nitroApp$1;
 }
 runNitroPlugins(nitroApp$1);
-
-function defineNitroPlugin(def) {
-  return def;
-}
 
 function defineRenderHandler(render) {
   const runtimeConfig = useRuntimeConfig();
