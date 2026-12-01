@@ -26,6 +26,7 @@
       { "label": "Nossos Clientes", "href": "#clientes" },
       { "label": "Instagram", "href": "#instagram" },
       { "label": "Contato", "href": "#contato" },
+      { "label": "Portal do Cliente", "href": "/portal" },
       { "label": "Orçamento", "href": "https://api.whatsapp.com/send?phone=5531992000397", "external": true }
     ]
   }
