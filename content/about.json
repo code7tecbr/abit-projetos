@@ -1,7 +1,7 @@
 {
   "label": "Quem somos",
   "title": "Engenharia com",
-  "titleHighlight": "Precisão e Compromisso",
+  "titleHighlight": "precisão e compromisso.",
   "description": "A ABIT Projetos & Engenharia é um escritório especializado em soluções técnicas para o setor da construção civil e industrial. Nossa equipe de engenheiros certificados alia experiência técnica a tecnologias BIM e CAD de ponta.",
   "checklist": [
     "Projetos entregues com excelência técnica",
@@ -9,6 +9,11 @@
     "Atendimento a construtoras, indústrias e empresas de médio e grande porte",
     "Plataforma BIM para maior precisão e compatibilização de projetos",
     "Equipe multidisciplinar para projetos integrados"
+  ],
+  "facts": [
+    { "label": "Registro", "value": "CREA-MG nº 86.312" },
+    { "label": "Sede", "value": "Sete Lagoas/MG" },
+    { "label": "Atendimento", "value": "Todo o Brasil" }
   ],
   "ctaLabel": "Fale Conosco",
   "teamPhoto": "/images/quem somos ok.png"

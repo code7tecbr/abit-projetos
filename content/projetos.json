@@ -1,0 +1,23 @@
+{
+  "label": "Projetos",
+  "title": "Por trás de cada fachada,",
+  "titleHighlight": "um projeto de engenharia.",
+  "subtitle": "A casa que se vê por fora e o modelo estrutural que a sustenta por dentro.",
+  "pairs": [
+    "/images/projetos/12.jpg",
+    "/images/projetos/1.jpg",
+    "/images/projetos/18.jpg"
+  ],
+  "gallery": [
+    "/images/projetos/8.jpg",
+    "/images/projetos/20.jpg",
+    "/images/projetos/5.jpg",
+    "/images/projetos/14.jpg",
+    "/images/projetos/7.jpg",
+    "/images/projetos/15.jpg",
+    "/images/projetos/9.jpg",
+    "/images/projetos/23.jpg",
+    "/images/projetos/6.jpg"
+  ],
+  "instagramText": "Mais projetos e obras no nosso Instagram."
+}
