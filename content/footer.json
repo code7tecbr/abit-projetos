@@ -1,5 +1,5 @@
 {
-  "description": "ABIT Projetos & Engenharia — projetos arquitetônicos, estruturais, elétricos, hidrossanitários e laudos técnicos em Sete Lagoas/MG.",
+  "description": "Projetos arquitetônicos, estruturais, elétricos, hidrossanitários e laudos técnicos em Sete Lagoas/MG.",
   "logoImage": "/logo.png",
   "socials": [
     { "icon": "fab fa-instagram", "href": "https://www.instagram.com/abitprojetos/", "title": "Instagram" },
@@ -24,7 +24,8 @@
     "links": [
       { "label": "Sobre a ABIT", "href": "#sobre" },
       { "label": "Nossos Clientes", "href": "#clientes" },
-      { "label": "Instagram", "href": "#instagram" },
+      { "label": "Projetos", "href": "#projetos" },
+      { "label": "Instagram", "href": "https://www.instagram.com/abitprojetos/", "external": true },
       { "label": "Contato", "href": "#contato" },
       { "label": "Portal do Cliente", "href": "/portal" },
       { "label": "Orçamento", "href": "https://api.whatsapp.com/send?phone=5531992000397", "external": true }
