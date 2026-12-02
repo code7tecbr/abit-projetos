@@ -29,11 +29,12 @@
   "nav": {
     "links": [
       { "label": "Serviços", "href": "#servicos" },
+      { "label": "Projetos", "href": "#projetos" },
       { "label": "Sobre", "href": "#sobre" },
       { "label": "Clientes", "href": "#clientes" },
-      { "label": "Instagram", "href": "#instagram" },
       { "label": "Contato", "href": "#contato" }
     ],
-    "ctaLabel": "Portal do Cliente"
+    "ctaLabel": "Portal do Cliente",
+    "ctaHref": "/portal"
   }
 }
