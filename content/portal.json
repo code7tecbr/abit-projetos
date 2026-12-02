@@ -1,0 +1,15 @@
+{
+  "label": "Portal do Cliente",
+  "title": "Acompanhe sua obra",
+  "titleHighlight": "de onde estiver.",
+  "description": "No Portal do Cliente você vê o andamento do seu projeto e da sua obra, com tudo o que a equipe da ABIT registra.",
+  "items": [
+    "Andamento e cronograma das etapas",
+    "Diário de obra",
+    "Documentos e pranchas do projeto",
+    "Gastos e cotações da obra"
+  ],
+  "buttonLabel": "Entrar no Portal do Cliente",
+  "url": "/portal",
+  "note": "Acesso com o seu CPF e um código enviado para o seu e-mail."
+}
