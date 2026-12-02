@@ -2,15 +2,20 @@ name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [main, "previa/**"]
 concurrency:
-  group: deploy
+  group: ${{ github.ref == 'refs/heads/main' && 'deploy' || format('previa-{0}', github.ref) }}
   cancel-in-progress: false
 
-# Os mesmos passos do code7tecbr/my-sites-action@v1.1, com um passo a mais:
-# "Injetar ajustes da ABIT" copia a pasta ajustes/ para dentro do modelo antes do build
-# (botão dourado do menu para o Portal do Cliente e "Solicite um orçamento" em cima do WhatsApp).
-# Para voltar ao jeito anterior, troque os passos abaixo por:
+# Publicação do site da ABIT (abitprojetos.com.br).
+# Os passos são os do code7tecbr/my-sites-action@v1.1, com três acréscimos:
+#   1. "Injetar ajustes da ABIT": copia a pasta ajustes/ para dentro do modelo
+#      (o plugin que coloca a página nova no lugar da página do modelo);
+#   2. "Montar o site da ABIT": prepara as imagens (site/imagens.py), busca a fonte
+#      e monta a página a partir de content/ (site/gerar.mjs);
+#   3. nos ramos previa/..., o site é só construído e conferido, sem publicar.
+# Para voltar ao site do modelo do code7, basta apagar a pasta ajustes/.
+# Para voltar ao jeito original de publicar, troque os passos abaixo por:
 #   - uses: code7tecbr/my-sites-action@v1.1  (com os mesmos "with" de antes)
 
 jobs:
@@ -54,6 +59,29 @@ jobs:
             (cd $GITHUB_WORKSPACE/ajustes && find . -type f | sort)
           fi
 
+      - name: Preparar Python (imagens do site)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Montar o site da ABIT (imagens, fonte e página)
+        shell: bash
+        run: |
+          set -euo pipefail
+          T="$RUNNER_TEMP/my-sites-template"
+          python -m pip install --quiet --disable-pip-version-check pillow==12.3.0 numpy==2.5.3
+          # logos em uma cor, fotos dos projetos e imagem de compartilhamento, a partir do que está em public/
+          python site/imagens.py "$GITHUB_WORKSPACE/public" "$GITHUB_WORKSPACE/content" "$T/public/novo/img"
+          # a fonte Archivo vem do npm, em versão fixa
+          npm install --silent --no-audit --no-fund --prefix "$RUNNER_TEMP/fontes" @fontsource-variable/archivo@5.3.0
+          mkdir -p "$T/public/novo/fontes"
+          cp "$RUNNER_TEMP/fontes/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2" \
+             "$RUNNER_TEMP/fontes/node_modules/@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2" \
+             "$T/public/novo/fontes/"
+          # a página: content/*.json + site/site.css + site/site.js -> server/abit-pagina.ts e public/novo/
+          node site/gerar.mjs "$GITHUB_WORKSPACE" "$T"
+          du -sh "$T/public/novo"/*
+
       - name: Restaurar state do Alchemy (.alchemy/)
         shell: bash
         run: |
@@ -77,7 +105,29 @@ jobs:
         working-directory: ${{ runner.temp }}/my-sites-template
         run: bun nuxt prepare
 
+      - name: Conferir a construção (ramos de prévia, sem publicar)
+        if: github.ref != 'refs/heads/main'
+        shell: bash
+        working-directory: ${{ runner.temp }}/my-sites-template
+        run: |
+          set -euo pipefail
+          bun nuxt build
+          P=.output/public/index.html
+          ls -la .output/public .output/public/novo
+          echo "index.html: $(wc -c < $P) bytes, sha256 $(sha256sum $P | cut -c1-16)"
+          echo "pagina nova no corpo: $(grep -c 'id="abit-site"' $P || true)"
+          echo "sobras do modelo (_nuxt): $(grep -o '/_nuxt/[^\"]*' $P | wc -l)"
+          echo "dados estruturados: $(grep -o 'application/ld+json' $P | wc -l)"
+          echo "---- cabeca ----"
+          sed 's/<\/head>.*//' $P | cut -c1-7000
+          echo
+          echo "---- fim do corpo ----"
+          tail -c 600 $P
+          echo
+          grep -q 'id="abit-site"' $P
+
       - name: Deploy via Alchemy
+        if: github.ref == 'refs/heads/main'
         shell: bash
         working-directory: ${{ runner.temp }}/my-sites-template
         run: bunx alchemy deploy --adopt
@@ -91,6 +141,7 @@ jobs:
           ALCHEMY_PASSWORD: ${{ secrets.ALCHEMY_PASSWORD }}
 
       - name: Persistir state do Alchemy no repo de conteúdo
+        if: github.ref == 'refs/heads/main'
         shell: bash
         run: |
           find ${{ runner.temp }}/my-sites-template/.alchemy -name '*-build.json' -delete
