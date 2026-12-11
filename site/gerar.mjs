@@ -264,7 +264,9 @@ const schema = {
   '@context': 'https://schema.org', '@type': 'ProfessionalService', name: lb.name, url: site.siteUrl, logo: site.siteUrl + (site.logoImage || LOGO), image: site.siteUrl + site.ogImage,
   description: site.description, telephone: lb.telephone, email: lb.email, priceRange: lb.priceRange, openingHours: lb.openingHours,
   address: lb.address ? { '@type': 'PostalAddress', ...lb.address } : undefined, geo: lb.geo ? { '@type': 'GeoCoordinates', ...lb.geo } : undefined,
-  sameAs: [site.instagramUrl, site.linkedinUrl].filter(Boolean),
+  sameAs: [site.instagramUrl, site.linkedinUrl, ...(lb.sameAs || [])].filter(Boolean),
+  hasMap: lb.hasMap || undefined,
+  areaServed: (lb.areaServed || []).length ? lb.areaServed.map(c => ({ '@type': 'City', name: c })) : undefined,
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Serviços de Engenharia', itemListElement: serv.items.map((s, i) => ({ '@type': 'Offer', position: i + 1, itemOffered: { '@type': 'Service', name: s.name, description: s.description } })) },
 };
 
