@@ -1,7 +1,7 @@
 {
-  "title": "ABIT Projetos & Engenharia | Soluções em Engenharia",
-  "description": "ABIT Projetos & Engenharia – Excelência em projetos arquitetônicos, estruturais, elétricos, hidrossanitários e laudos técnicos em Sete Lagoas/MG. Atendimento em todo o Brasil.",
-  "siteUrl": "https://abitprojetos.com",
+  "title": "ABIT Projetos & Engenharia | Engenharia e Projetos em Sete Lagoas/MG",
+  "description": "Escritório de engenharia civil e arquitetura em Sete Lagoas/MG: projetos estrutural, arquitetônico, elétrico, hidrossanitário e de incêndio, laudos e obras.",
+  "siteUrl": "https://abitprojetos.com.br",
   "ogImage": "/images/og-image.jpg",
   "logoImage": "/logo.png",
   "whatsappNumber": "5531992000397",
@@ -16,15 +16,18 @@
       "streetAddress": "Rua Teófilo Otoni, 379, Sls 1 e 2",
       "addressLocality": "Sete Lagoas",
       "addressRegion": "MG",
-      "postalCode": "",
+      "postalCode": "35700-007",
       "addressCountry": "BR"
     },
     "geo": {
-      "latitude": "-19.4683",
-      "longitude": "-44.2478"
+      "latitude": "-19.46429",
+      "longitude": "-44.2407299"
     },
     "openingHours": "Mo-Fr 08:00-18:00",
-    "priceRange": "$$"
+    "priceRange": "$$",
+    "hasMap": "https://maps.google.com/?cid=3924669831669515312",
+    "sameAs": ["https://www.facebook.com/abitprojetos/", "https://maps.google.com/?cid=3924669831669515312"],
+    "areaServed": ["Sete Lagoas", "Belo Horizonte", "Contagem", "Betim", "Pedro Leopoldo", "Matozinhos", "Prudente de Morais", "Ribeirão das Neves", "Paraopeba", "Funilândia", "Jequitibá", "Baldim", "São José da Lapa"]
   },
   "nav": {
     "links": [
