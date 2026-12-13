@@ -33,6 +33,13 @@ noscript a{display:block;margin:40vh auto 0;width:max-content;color:#F7E06A;font
   q.push('site=1');
   document.getElementById('sistema').src = SISTEMA + '?' + q.join('&');
 })();
+// título da aba: o sistema avisa quando alguém da equipe entra ("Sistema ABIT") e quando sai (volta ao do portal).
+// Só aceita esses dois textos e só das páginas do Google Apps Script.
+window.addEventListener('message', function (e) {
+  if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)) return;
+  var t = e.data && e.data.abitTitulo;
+  if (t === 'Sistema ABIT' || t === 'Portal do Cliente | ABIT Projetos & Engenharia') document.title = t;
+});
 </script>
 </body>
 </html>
