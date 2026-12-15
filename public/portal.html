@@ -40,6 +40,27 @@ window.addEventListener('message', function (e) {
   var t = e.data && e.data.abitTitulo;
   if (t === 'Sistema ABIT' || t === 'Portal do Cliente | ABIT Projetos & Engenharia') document.title = t;
 });
+// Quem está logado em mais de uma conta Google no mesmo navegador recebe do Google a página
+// "Não é possível abrir o ficheiro". Quando o sistema abre, ele avisa esta página (sistemaAberto);
+// se o aviso não chega logo depois de carregar, a página abre o sistema de novo sem as contas do
+// navegador (iframe "credentialless", Chrome e Edge), e aí ele abre normalmente.
+(function () {
+  var f = document.getElementById('sistema'), aberto = false, trocou = false, espera = null;
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)) return;
+    if (e.data && e.data.sistemaAberto) { aberto = true; clearTimeout(espera); }
+  });
+  function semContas() {
+    if (aberto || trocou || !('credentialless' in HTMLIFrameElement.prototype)) return;
+    trocou = true;
+    var n = document.createElement('iframe');
+    n.credentialless = true;
+    ['id', 'title', 'allow', 'allowfullscreen'].forEach(function (a) { if (f.hasAttribute(a)) n.setAttribute(a, f.getAttribute(a)); });
+    n.src = f.src;
+    f.parentNode.replaceChild(n, f);
+  }
+  f.addEventListener('load', function () { clearTimeout(espera); espera = setTimeout(semContas, 8000); });
+})();
 </script>
 </body>
 </html>
