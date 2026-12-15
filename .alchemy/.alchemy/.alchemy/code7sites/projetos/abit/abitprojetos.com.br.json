@@ -21,16 +21,16 @@
     "apiToken": {
       "@secret": {
         "version": "v1",
-        "ciphertext": "z+MuJ/zY8Bllr6w7m1B2NOsTEF/FRoiW1pfeieQZNbiUl87zXGRPMc2Hum0Ag8feWDn4MKc=",
-        "iv": "3Tdltp6E8Anp6pbC",
-        "salt": "I8F9ZcCh8NSkZi3xyLCu8A==",
-        "tag": "oepnKm+t6QdkUVySf/zGTA=="
+        "ciphertext": "FykzEtQ5qtyc1Succo45QTC2jtF8t1NknIy+6mDOd2PdU+ePehj+LwWldntt1V7ypA+r5qg=",
+        "iv": "hdxf2ogrVczNaRsK",
+        "salt": "B6MmL7Xc+jI3gIyxMEaKFQ==",
+        "tag": "EIWCDuVrXavCzpe0bcjCbQ=="
       }
     },
     "id": "f531598b7f2844fe66fa394d78ad74a2dacf1841",
     "environment": "production",
-    "createdAt": 1797302315460,
-    "updatedAt": 1797302315460
+    "createdAt": 1797302409404,
+    "updatedAt": 1797302409404
   },
   "props": {
     "name": "abitprojetos.com.br",
@@ -40,10 +40,10 @@
     "apiToken": {
       "@secret": {
         "version": "v1",
-        "ciphertext": "9T7xWstNgBrooP/IhSbvZfofUI/3dsrRDBIEhwdmflevKkbqa/P3AZsV0wzFyFta01WnZM8=",
-        "iv": "dXnZ/HBOv+kIH8ed",
-        "salt": "j36kdsJgML/EMD93qCGV2A==",
-        "tag": "GLByrNvImMC82kZ6fi6iaA=="
+        "ciphertext": "5OkbOFUO9I2bsCHPN4CHsM7IeK6G5Z5qSSK27TQk15kfSQOqGILjyfGsX+ZxwErPd8fC9Dw=",
+        "iv": "6vApWuoLzAJJQzct",
+        "salt": "9CAYbAN5LYE8jHc2b1WQAg==",
+        "tag": "Z/ZQ9hUTbMpLkKUHze20kA=="
       }
     }
   }
