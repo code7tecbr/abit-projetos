@@ -652,7 +652,7 @@ function _expandFromEnv(value) {
 const _inlineRuntimeConfig = {
   "app": {
     "baseURL": "/",
-    "buildId": "87f2e5b3-2842-4d6e-8f01-c2ffc080b409",
+    "buildId": "16dd6e5e-cbc3-4258-a6e1-bd0566921190",
     "buildAssetsDir": "/_nuxt/",
     "cdnURL": ""
   },
