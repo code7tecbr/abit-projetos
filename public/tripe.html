@@ -18,15 +18,49 @@
 html,body{margin:0;height:100%;background:#0E0E0E;overflow:hidden}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#0E0E0E}
 noscript a{display:block;margin:40vh auto 0;width:max-content;color:#F2B33D;font:16px sans-serif}
-#abrindo{position:fixed;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:12px;background:#0E0E0E;color:#EDEBE4;font:16px system-ui,sans-serif}
+#abrindo{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0E0E0E;color:#EDEBE4;font:14.5px/20px Inter,'Segoe UI',Arial,sans-serif}
 #abrindo[hidden]{display:none}
-#abrindo i{width:18px;height:18px;border:2px solid #F2B33D;border-right-color:transparent;border-radius:50%;animation:gira .8s linear infinite}
-@keyframes gira{to{transform:rotate(1turn)}}
+/* tripé de sondagem SPT batendo, o mesmo da abertura do sistema (só SVG e CSS, sem imagem) */
+#abrindo .tp-svg{width:96px;height:106px}
+.tp-svg { display: block; overflow: visible; --tp-c: #F2B33D; }
+.tp-svg path, .tp-svg circle, .tp-svg rect { vector-effect: non-scaling-stroke; }
+.tp-chao { fill: none; stroke: #5a5246; stroke-width: 1.4; stroke-linecap: round; }
+.tp-furo { fill: none; stroke: #3a352e; stroke-width: 1; stroke-dasharray: 2 2; }
+.tp-pe { fill: none; stroke: #c9a25a; stroke-width: 2.2; stroke-linecap: round; }
+.tp-pe .tp-pe-t { stroke-opacity: .35; stroke-width: 1.6; }
+.tp-roda { fill: #0e0e0e; stroke: var(--tp-c); stroke-width: 1.6; }
+.tp-corda, .tp-corda2 { fill: none; stroke: #e8dcc0; stroke-width: 1; stroke-opacity: .7; }
+.tp-corda { transform-box: view-box; transform-origin: 60px 17px; }
+.tp-haste { fill: none; stroke: #b9b2a5; stroke-width: 2.4; }
+.tp-guia { fill: none; stroke: #b9b2a5; stroke-width: 1.4; }
+.tp-cab { fill: #8f877a; stroke: none; }
+.tp-motor { fill: #2a2722; stroke: #5a5246; stroke-width: 1.2; }
+.tp-mart rect { fill: var(--tp-c); }
+.tp-mart path { fill: none; stroke: #0e0e0e; stroke-opacity: .35; stroke-width: 1.4; }
+.tp-golpe { fill: none; stroke: var(--tp-c); stroke-width: 1.4; stroke-linecap: round; opacity: 0; }
+.tp-po { fill: #8a7c63; opacity: 0; }
+.tp-po circle { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .tp-mart { animation: tpMart 1.3s infinite; }
+  .tp-corda { animation: tpCorda 1.3s infinite; }
+  .tp-col { animation: tpCol 1.3s infinite; }
+  .tp-golpe { animation: tpGolpe 1.3s infinite; }
+  .tp-po { animation: tpPo 1.3s infinite; }
+  .tp-po circle { animation: tpPoC 1.3s infinite; }
+}
+/* martelo: sobe devagar puxado pela corda (0 a 55%), segura, cai livre (62 a 72%) e bate */
+@keyframes tpMart { 0% { transform: translateY(0); animation-timing-function: cubic-bezier(.3, 0, .4, 1); } 55%, 62% { transform: translateY(-20px); animation-timing-function: cubic-bezier(.55, 0, 1, .6); } 72%, 100% { transform: translateY(0); } }
+@keyframes tpCorda { 0% { transform: scaleY(1); animation-timing-function: cubic-bezier(.3, 0, .4, 1); } 55%, 62% { transform: scaleY(.535); animation-timing-function: cubic-bezier(.55, 0, 1, .6); } 72%, 100% { transform: scaleY(1); } }
+/* a haste afunda um pouco no golpe e volta */
+@keyframes tpCol { 0%, 72% { transform: translateY(0); } 76% { transform: translateY(2.2px); } 90%, 100% { transform: translateY(.4px); } }
+@keyframes tpGolpe { 0%, 71% { opacity: 0; } 73% { opacity: 1; } 84%, 100% { opacity: 0; } }
+@keyframes tpPo { 0%, 72% { opacity: 0; } 75% { opacity: .9; } 96%, 100% { opacity: 0; } }
+@keyframes tpPoC { 0%, 72% { transform: translate(0, 0) scale(.6); } 96%, 100% { transform: translate(0, -5px) scale(1.5); } }
 </style>
 </head>
 <body>
 <iframe id="sistema" title="Sistema TRIPÉ" allow="clipboard-read; clipboard-write; fullscreen; autoplay" allowfullscreen></iframe>
-<div id="abrindo" role="status" hidden><i aria-hidden="true"></i>Abrindo o sistema...</div>
+<div id="abrindo" role="status" hidden><svg class="tp-svg" viewBox="0 0 120 132" aria-hidden="true"><g class="tp-chao"><path d="M4 112H116"/><path d="M14 117l-6 6M30 117l-6 6M46 117l-6 6M78 117l-6 6M94 117l-6 6M110 117l-6 6"/></g><path class="tp-furo" d="M57 112v18M63 112v18"/><g class="tp-pe"><path class="tp-pe-t" d="M60 13L60 112"/><path d="M60 13L14 112"/><path d="M60 13L106 112"/></g><path class="tp-corda2" d="M56.5 15.5L39 101"/><rect class="tp-motor" x="31" y="101" width="15" height="11" rx="1.5"/><circle class="tp-roda" cx="60" cy="13" r="4.2"/><path class="tp-corda" d="M60 17V60"/><g class="tp-col"><path class="tp-haste" d="M60 86V132"/><path class="tp-guia" d="M60 52V80"/><rect class="tp-cab" x="51" y="80" width="18" height="6" rx="1.2"/></g><g class="tp-golpe"><path d="M47 81l-7-3M47 85l-7 2M73 81l7-3M73 85l7 2"/></g><g class="tp-po"><circle cx="52" cy="111" r="2.4"/><circle cx="68" cy="111" r="2.4"/><circle cx="45" cy="110" r="1.6"/><circle cx="75" cy="110" r="1.6"/></g><g class="tp-mart"><rect x="52.5" y="60" width="15" height="20" rx="2"/><path d="M55.5 64H64.5"/></g></svg><span>Abrindo o sistema...</span></div>
 <noscript><a href="https://script.google.com/macros/s/AKfycbzQEofgnCL09UmMB_Vk7zxh7083s6jbV00ktMTFqruwZAn6LxH5305UoBXLs8bKcujH/exec">Abrir o Sistema TRIPÉ</a></noscript>
 <script>
 (function () {
