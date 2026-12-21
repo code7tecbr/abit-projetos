@@ -107,8 +107,11 @@ const servicos = grupos.filter(g => g.itens.length).map(g => `<div class="serv-g
 }).join('')}</ul></div>`).join('\n');
 
 // projetos
-const pares = man.pairs.map((p, i) => `<figure class="par rev" style="--d:${(i * .09).toFixed(2)}s"><div class="par-q"><div class="par-f"><img src="${esc(p.foto.src)}" width="${p.foto.w}" height="${p.foto.h}" loading="lazy" alt="Fachada de residência projetada pela ABIT"><span class="an">Fachada</span></div><div class="par-m"><img src="${esc(p.modelo.src)}" width="${p.modelo.w}" height="${p.modelo.h}" loading="lazy" alt="Modelo estrutural 3D da mesma residência"><span class="an">Modelo estrutural 3D</span></div></div></figure>`).join('\n    ');
-const faixas = man.gallery.map((f, i) => `<button type="button" class="fx" aria-label="Ampliar a foto ${i + 1} de ${man.gallery.length}"><img src="${esc(f.src)}" width="${f.w}" height="${f.h}" loading="lazy" alt="Projeto da ABIT, foto ${i + 1}"></button>`).join('');
+// textos das imagens para o Google e leitores de tela (content/projetos.json, campo "alts", pelo nome do arquivo)
+const ALTS = proj.alts || {};
+const altDe = (src, campo, padrao) => { const a = ALTS[path.basename(String(src || ''), '.jpg')]; const v = a && (typeof a === 'string' ? (campo ? '' : a) : a[campo || 'foto']); return v || padrao; };
+const pares = man.pairs.map((p, i) => `<figure class="par rev" style="--d:${(i * .09).toFixed(2)}s"><div class="par-q"><div class="par-f"><img src="${esc(p.foto.src)}" width="${p.foto.w}" height="${p.foto.h}" loading="lazy" alt="${esc(altDe(p.foto.src, 'foto', 'Fachada de residência projetada pela ABIT'))}"><span class="an">Fachada</span></div><div class="par-m"><img src="${esc(p.modelo.src)}" width="${p.modelo.w}" height="${p.modelo.h}" loading="lazy" alt="${esc(altDe(p.modelo.src, 'modelo', 'Modelo estrutural 3D da mesma residência'))}"><span class="an">Modelo estrutural 3D</span></div></div></figure>`).join('\n    ');
+const faixas = man.gallery.map((f, i) => `<button type="button" class="fx" aria-label="Ampliar a foto ${i + 1} de ${man.gallery.length}"><img src="${esc(f.src)}" width="${f.w}" height="${f.h}" loading="lazy" alt="${esc(altDe(f.src, '', `Projeto da ABIT, foto ${i + 1}`))}"></button>`).join('');
 
 // portal do cliente: a tela do portal desenhada em HTML, com uma obra de demonstração (dados fictícios)
 const icPortal = ['<path d="M4 6h9M4 12h15M4 18h7"/>', '<path d="M6 4h12v16H6zM9.5 4v16M12.5 9h3M12.5 13h3"/>', '<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>', '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'];
