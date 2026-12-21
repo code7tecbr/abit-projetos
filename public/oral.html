@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11110E">
+<meta name="robots" content="noindex, nofollow">
+<title>Oral Lux · Sistema</title>
+<link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1sM30ANQTNdCYdN9F06irn6CS_gIgYseQ&amp;sz=w256&amp;format=png">
+<link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1sM30ANQTNdCYdN9F06irn6CS_gIgYseQ&amp;sz=w256&amp;format=png">
+<meta name="apple-mobile-web-app-title" content="Oral Lux">
+<!--
+  abitprojetos.com.br/oral
+  Abre o sistema da Oral Lux Odontologia Integrada (agenda, prontuário, CRC e financeiro) em tela cheia,
+  no endereço da ABIT e sem o aviso do Google. Só para a equipe da clínica: não há botão nem link para cá no site.
+  O sistema continua no Google (Apps Script, conta contato@abitprojetos.com); esta página só o mostra aqui dentro.
+-->
+<style>
+html,body{margin:0;height:100%;background:#11110E;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#11110E}
+noscript a{display:block;margin:40vh auto 0;width:max-content;color:#D7C79B;font:16px sans-serif}
+#abrindo{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#11110E;color:#EDEAE0;font:14.5px/20px Inter,'Segoe UI',Arial,sans-serif}
+#abrindo[hidden]{display:none}
+#abrindo img{width:190px;height:auto;opacity:.95}
+/* um brilho passa pela marca enquanto o sistema abre (só CSS) */
+.marca{position:relative;overflow:hidden;border-radius:8px}
+.marca::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,248,224,.35),rgba(255,255,255,0));transform:skewX(-18deg)}
+@media (prefers-reduced-motion: no-preference){.marca::after{animation:brilho 1.6s ease-in-out infinite}}
+@keyframes brilho{0%{left:-80px}70%,100%{left:240px}}
+.barrinha{width:120px;height:3px;border-radius:3px;background:#2a2823;overflow:hidden}
+.barrinha i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#b9a062,#eadbaf);border-radius:3px}
+@media (prefers-reduced-motion: no-preference){.barrinha i{animation:vai 1.2s ease-in-out infinite}}
+@keyframes vai{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+</style>
+</head>
+<body>
+<iframe id="sistema" title="Oral Lux · Sistema" allow="clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
+<div id="abrindo" role="status" hidden><div class="marca"><img src="https://drive.google.com/thumbnail?id=1s_jl4SCUPajqCzMw221FpbS-NBoorSkn&amp;sz=w600&amp;format=png" alt="Oral Lux Odontologia Integrada"></div><div class="barrinha"><i></i></div><span>Abrindo o sistema...</span></div>
+<noscript><a href="https://script.google.com/macros/s/AKfycbzwEjQ302QTACoPJj9igrzQvMGghgylASGRwhD1bBPPPD_MJ5XKhC6FmQEqq42KBllD/exec">Abrir o sistema da Oral Lux</a></noscript>
+<script>
+(function () {
+  var SISTEMA = 'https://script.google.com/macros/s/AKfycbzwEjQ302QTACoPJj9igrzQvMGghgylASGRwhD1bBPPPD_MJ5XKhC6FmQEqq42KBllD/exec';
+  var p = new URLSearchParams(location.search);
+  p.set('site', '1');
+  document.getElementById('sistema').src = SISTEMA + '?' + p.toString();
+})();
+// Mesmo esquema de /tripe e /portal: mostra "Abrindo o sistema..." até o sistema avisar que abriu (sistemaAberto).
+// Quem está logado em mais de uma conta Google no mesmo navegador recebe do Google "Não foi possível abrir o arquivo";
+// por isso, se o aviso não chega 1 segundo depois de carregar, a página abre o sistema também sem as contas do navegador
+// (iframe "credentialless", Chrome e Edge) e fica com o primeiro que avisar.
+(function () {
+  var ESPERA = 1000, LIMITE = 8000, TOTAL = 30000;
+  var tela = document.getElementById('abrindo'), f = document.getElementById('sistema');
+  var n = null, aberto = false, relogio = null;
+  function mostra() { tela.hidden = true; }
+  function veioDe(quadro, w) {
+    while (w && w !== w.parent) { if (w === quadro.contentWindow) return true; w = w.parent; }
+    return false;
+  }
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)) return;
+    if (aberto || !e.data || !e.data.sistemaAberto) return;
+    aberto = true;
+    clearTimeout(relogio);
+    if (n && veioDe(n, e.source)) { f.remove(); n.id = 'sistema'; } else if (n) n.remove();
+    mostra();
+  });
+  function semContas() {
+    if (aberto || n) return;
+    if (!('credentialless' in HTMLIFrameElement.prototype)) { relogio = setTimeout(mostra, LIMITE); return; }
+    n = f.cloneNode(false);
+    n.removeAttribute('id');
+    n.credentialless = true;
+    n.addEventListener('load', function () { if (!aberto) { clearTimeout(relogio); relogio = setTimeout(mostra, LIMITE); } });
+    f.parentNode.insertBefore(n, f.nextSibling);
+  }
+  f.addEventListener('load', function () { if (!aberto && !n) { clearTimeout(relogio); relogio = setTimeout(semContas, ESPERA); } });
+  setTimeout(mostra, TOTAL);
+  tela.hidden = false;
+})();
+</script>
+</body>
+</html>
