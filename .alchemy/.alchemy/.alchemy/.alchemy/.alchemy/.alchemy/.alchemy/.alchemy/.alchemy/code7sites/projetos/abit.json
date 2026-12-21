@@ -16,10 +16,10 @@
     "apiToken": {
       "@secret": {
         "version": "v1",
-        "ciphertext": "zbxRy1D+qC4jOfTQ/MvlYXW/Jdzz2QNTueUrJWEZAl+qo9f9YVDY0zT6WoZPx/SqmU7poyg=",
-        "iv": "LIU/FfWkuKH4VZaG",
-        "salt": "VqGaiYfvoegj0aOLCs8dnw==",
-        "tag": "9o0SVgvYk5AF4X6K8jZffg=="
+        "ciphertext": "tlaIAS+ym4nCrOVzgOVoVyQZmVQdY3tPMXI1SWuTQbe3jR2Sa3hdl5FBlFo93mU/yHtnFEQ=",
+        "iv": "E/9dXEHx6h//k8cw",
+        "salt": "lxkJkAT5ybvo/srOR/k0Tw==",
+        "tag": "Nc/eSrXvnuM7f8oP+Y5rRA=="
       }
     },
     "domains": [
@@ -39,16 +39,16 @@
         "apiToken": {
           "@secret": {
             "version": "v1",
-            "ciphertext": "+k1Cj/SC5Q/EnBkjnyxYrijFreqtMI/JYKWuOaC83ePgkxVAl9dxOsLHIvUUCt13aaOCb3U=",
-            "iv": "Z59gjdpWasNLf/We",
-            "salt": "zSMnBKj9w/VzKAkXo+39XQ==",
-            "tag": "DEjdlmCFtsksZrHzqQd4qQ=="
+            "ciphertext": "WNp7nywcOr2tdmHcEJ7fo/Ji+q+JM9GzV0yFH5JSZDBkzvE+I+F7uEVM7iv6uBugpZH3cNs=",
+            "iv": "IcfOnXkW8NKu0MvH",
+            "salt": "gqmZYT47xIT8XlTp2sAauA==",
+            "tag": "TACpAnpyb5B1j80aHYbH8w=="
           }
         },
         "id": "f531598b7f2844fe66fa394d78ad74a2dacf1841",
         "environment": "production",
-        "createdAt": 1796252748982,
-        "updatedAt": 1796252748982
+        "createdAt": 1796981582562,
+        "updatedAt": 1796981582562
       }
     ],
     "noBundle": true,
@@ -82,7 +82,7 @@
       "@date": "2026-04-21T12:43:41.490Z"
     },
     "updatedAt": {
-      "@date": "2026-12-02T23:05:49.057Z"
+      "@date": "2026-12-11T09:33:02.639Z"
     },
     "url": "https://code7sites-abit-projetos.abitprojetos.workers.dev"
   },
@@ -90,10 +90,10 @@
     "apiToken": {
       "@secret": {
         "version": "v1",
-        "ciphertext": "BEaivjcvax0217b0HkB+0fi2yGqr+x2Cz2fnXBTEVHf+Ljg2xm7i4tcWfyXzSpdIixMkeQ0=",
-        "iv": "ewCDnggd+/dV+N6m",
-        "salt": "dCqkvuypNklOYDRb0PL/yg==",
-        "tag": "kDdyKD20nG553UhfFG54WQ=="
+        "ciphertext": "ALdVWbmHdYs6SEezm22nZMqML5hQHXU2uiLNzuYv4u0OYABK+S8DbNvVSDv4kWb7M/MMxYY=",
+        "iv": "5X/HrTDL3FpNwks2",
+        "salt": "cLNPPU1yJB8EOqMSt/0Cyw==",
+        "tag": "2SfWhk3duGNdWci3RVvLGg=="
       }
     },
     "domains": [
