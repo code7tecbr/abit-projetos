@@ -19,5 +19,28 @@
     "/images/projetos/23.jpg",
     "/images/projetos/6.jpg"
   ],
-  "instagramText": "Mais projetos e obras no nosso Instagram."
+  "instagramText": "Mais projetos e obras no nosso Instagram.",
+  "alts": {
+    "12": {
+      "foto": "Fachada de residência térrea com garagem coberta, projeto estrutural da ABIT",
+      "modelo": "Modelo estrutural 3D da residência, com estacas, vigas e pilares"
+    },
+    "1": {
+      "foto": "Fachada de residência térrea com garagem, projeto estrutural da ABIT",
+      "modelo": "Modelo estrutural 3D da residência, com sapatas, vigas e pilares"
+    },
+    "18": {
+      "foto": "Perspectiva de residência com fachada em pedra e madeira, projeto estrutural da ABIT",
+      "modelo": "Modelo estrutural 3D da residência, em concreto armado com trechos em estrutura metálica"
+    },
+    "8": "Residência térrea moderna com fachada cinza e brises, projeto da ABIT",
+    "20": "Residência térrea com fachada cinza e porta de madeira, projeto da ABIT",
+    "5": "Residência com garagem coberta e esquadrias em vidro, projeto da ABIT",
+    "14": "Residência térrea com portão de garagem e escada de acesso, projeto da ABIT",
+    "7": "Sobrado branco com sacada em vidro, projeto da ABIT",
+    "15": "Área de lazer com piscina iluminada à noite, projeto da ABIT",
+    "9": "Sala de espera com iluminação linear embutida, projeto da ABIT",
+    "23": "Galpão com cobertura metálica e escada de acesso ao mezanino, projeto da ABIT",
+    "6": "Sobrado com fachada em tons de cinza e garagem coberta, projeto da ABIT"
+  }
 }
