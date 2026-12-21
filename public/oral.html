@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#11110E">
+<meta name="theme-color" content="#0F0F0C">
 <meta name="robots" content="noindex, nofollow">
 <title>Oral Lux · Sistema</title>
 <link rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1sM30ANQTNdCYdN9F06irn6CS_gIgYseQ&amp;sz=w256&amp;format=png">
@@ -16,26 +16,29 @@
   O sistema continua no Google (Apps Script, conta contato@abitprojetos.com); esta página só o mostra aqui dentro.
 -->
 <style>
-html,body{margin:0;height:100%;background:#11110E;overflow:hidden}
+html,body{margin:0;height:100%;background:#0F0F0C;overflow:hidden}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#11110E}
 noscript a{display:block;margin:40vh auto 0;width:max-content;color:#D7C79B;font:16px sans-serif}
-#abrindo{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#11110E;color:#EDEAE0;font:14.5px/20px Inter,'Segoe UI',Arial,sans-serif}
+#abrindo{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:radial-gradient(560px 380px at 50% 44%,rgba(222,204,158,.11),rgba(222,204,158,0) 70%),#0f0f0c;color:#d9d3c1;font:14.5px/20px Inter,'Segoe UI',Arial,sans-serif;letter-spacing:.02em}
 #abrindo[hidden]{display:none}
-#abrindo img{width:190px;height:auto;opacity:.95}
-/* um brilho passa pela marca enquanto o sistema abre (só CSS) */
-.marca{position:relative;overflow:hidden;border-radius:8px}
-.marca::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,248,224,.35),rgba(255,255,255,0));transform:skewX(-18deg)}
-@media (prefers-reduced-motion: no-preference){.marca::after{animation:brilho 1.6s ease-in-out infinite}}
-@keyframes brilho{0%{left:-80px}70%,100%{left:240px}}
-.barrinha{width:120px;height:3px;border-radius:3px;background:#2a2823;overflow:hidden}
-.barrinha i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#b9a062,#eadbaf);border-radius:3px}
-@media (prefers-reduced-motion: no-preference){.barrinha i{animation:vai 1.2s ease-in-out infinite}}
-@keyframes vai{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+#abrindo img{width:min(460px,76vw);height:auto;display:block}
+/* a marca "respira" uma luz suave enquanto o sistema abre (só CSS) */
+@media (prefers-reduced-motion: no-preference){#abrindo img{animation:respira 2.6s ease-in-out infinite}}
+@keyframes respira{0%,100%{filter:none}50%{filter:brightness(1.16) drop-shadow(0 0 16px rgba(222,204,158,.22))}}
+/* dente desenhado com uma luz dourada correndo pelo contorno */
+.dente{width:30px;height:42px;overflow:visible}
+.dente path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dente .b{stroke:#3b382e;stroke-width:16}
+.dente .c{stroke:#d7c79b;stroke-width:18;stroke-dasharray:.3 .7}
+.dente .e{fill:#d7c79b;stroke:none;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion: no-preference){.dente .c{animation:corre 1.5s linear infinite}.dente .e{animation:pisca 1.5s ease-in-out infinite}}
+@keyframes corre{to{stroke-dashoffset:-1}}
+@keyframes pisca{0%,100%{opacity:.15;transform:scale(.55)}50%{opacity:.9;transform:scale(1)}}
 </style>
 </head>
 <body>
 <iframe id="sistema" title="Oral Lux · Sistema" allow="clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
-<div id="abrindo" role="status" hidden><div class="marca"><img src="https://drive.google.com/thumbnail?id=1s_jl4SCUPajqCzMw221FpbS-NBoorSkn&amp;sz=w600&amp;format=png" alt="Oral Lux Odontologia Integrada"></div><div class="barrinha"><i></i></div><span>Abrindo o sistema...</span></div>
+<div id="abrindo" role="status" hidden><div><img src="https://drive.google.com/thumbnail?id=1MW58BYHajhHU1dSKwMsx2qBEnJU5ae6e&amp;sz=w1000&amp;format=png" alt="Oral Lux Odontologia Integrada"></div><svg class="dente" viewBox="70 40 300 420" aria-hidden="true"><path class="b" d="M120 96C150 70 180 92 200 112C222 90 262 66 292 94C330 128 322 200 304 246C290 284 290 330 280 380C272 422 248 432 238 398C228 360 224 318 204 312C184 318 180 360 170 398C160 432 134 424 128 384C120 332 116 286 104 246C88 196 84 124 120 96Z"/><path class="c" pathLength="1" d="M120 96C150 70 180 92 200 112C222 90 262 66 292 94C330 128 322 200 304 246C290 284 290 330 280 380C272 422 248 432 238 398C228 360 224 318 204 312C184 318 180 360 170 398C160 432 134 424 128 384C120 332 116 286 104 246C88 196 84 124 120 96Z"/><path class="e" d="M330 40Q338.4 61.6 360 70Q338.4 78.4 330 100Q321.6 78.4 300 70Q321.6 61.6 330 40Z"/></svg><span>Abrindo o sistema...</span></div>
 <noscript><a href="https://script.google.com/macros/s/AKfycbzwEjQ302QTACoPJj9igrzQvMGghgylASGRwhD1bBPPPD_MJ5XKhC6FmQEqq42KBllD/exec">Abrir o sistema da Oral Lux</a></noscript>
 <script>
 (function () {
