@@ -43,6 +43,29 @@ noscript a{display:block;margin:40vh auto 0;width:max-content;color:#D7C79B;font
   p.set('site', '1');
   document.getElementById('sistema').src = SISTEMA + '?' + p.toString();
 })();
+// "Manter conectado": o Google abre o sistema num endereço interno que pode mudar a cada versão, e o navegador esquece o que
+// guardou lá. O código do aparelho (vale 30 dias e deixa de valer ao sair ou trocar a senha) fica guardado aqui, e só o sistema,
+// dentro dos quadros desta página, consegue pedir. '-' quer dizer que a última coisa feita foi
+// sair, e 'n' que a última entrada foi sem "Manter conectado".
+(function () {
+  var CHAVE = 'olux_manter';
+  function nosso(w) {
+    var l = document.getElementsByTagName('iframe');
+    for (var i = 0; i < l.length; i++) for (var x = w; x && x !== window; x = x.parent) { if (x === l[i].contentWindow) return true; if (x === x.parent) break; }
+    return false;
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || !d.olux || !/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !nosso(e.source)) return;
+    if (d.olux === 'pedir') {
+      var v = null;
+      try { v = localStorage.getItem(CHAVE); } catch (x) { }
+      e.source.postMessage({ olux: 'guardado', v: v }, e.origin);
+    } else if (d.olux === 'guardar') {
+      if (d.v === '-' || d.v === 'n' || /^[a-f0-9-]{60,90}$/i.test(String(d.v))) try { localStorage.setItem(CHAVE, String(d.v)); } catch (x) { }
+    } else if (d.olux === 'recarregar') location.reload();
+  });
+})();
 // Mesmo esquema de /tripe e /portal: mostra "Abrindo o sistema..." até o sistema avisar que abriu (sistemaAberto).
 // Quem está logado em mais de uma conta Google no mesmo navegador recebe do Google "Não foi possível abrir o arquivo";
 // por isso, se o aviso não chega 1 segundo depois de carregar, a página abre o sistema também sem as contas do navegador
